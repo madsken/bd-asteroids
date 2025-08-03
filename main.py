@@ -8,6 +8,12 @@ def main():
     clock = pygame.time.Clock()
     dt = 0
 
+    #Groups
+    updateable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
+    #Player
+    Player.containers = (updateable, drawable)
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
     print("Starting Asteroids!")
@@ -21,13 +27,13 @@ def main():
             if event.type == pygame.QUIT:
                 return
         
-        #Background (draw first)
+        #Update
+        updateable.update(dt)
+
+        #Draw screen
         screen.fill("black")
-
-        player.update(dt)
-        player.draw(screen)
-
-
+        for obj in drawable:
+            obj.draw(screen)
 
 
         #Update display
