@@ -24,10 +24,7 @@ def main():
         #Background (draw first)
         screen.fill("black")
 
-        
-
-
-
+        player.update(dt)
         player.draw(screen)
 
 
