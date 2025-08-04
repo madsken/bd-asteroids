@@ -1,24 +1,37 @@
+import sys
 import pygame
 from constants import *
 from player import Player
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
+from shot import Shot
 
 def main():
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clock = pygame.time.Clock()
-    dt = 0
 
     #Groups
     updateable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
+
+    #Asteroids
+    Asteroid.containers = (asteroids, updateable, drawable)
+
+    #Asteroid field
+    AsteroidField.containers = updateable
+    asteroid_field = AsteroidField()
+
+    #Shot
+    Shot.containers = (shots, updateable, drawable)
 
     #Player
     Player.containers = (updateable, drawable)
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
-    print("Starting Asteroids!")
-    print(f"Screen width: {SCREEN_WIDTH}")
-    print(f"Screen height: {SCREEN_HEIGHT}")
+    dt = 0
 
     while True:
         #Pool events (key presses, and more?)
@@ -29,6 +42,17 @@ def main():
         
         #Update
         updateable.update(dt)
+
+        for asteroid in asteroids:
+            if asteroid.collides_with(player):
+                print("Game over!")
+                sys.exit()
+            
+            for shot in shots:
+                if asteroid.collides_with(shot):
+                    asteroid.split()
+                    shot.kill()
+
 
         #Draw screen
         screen.fill("black")
